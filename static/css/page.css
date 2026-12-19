@@ -258,7 +258,13 @@
 
                 @media (max-width: 520px) {
                     #searchContainer {
+                        position: fixed;
+                        top: env(safe-area-inset-top, 0px);
+                        right: 0;
+                        left: 0;
+                        width: 100%;
                         padding: 10px;
+                        transform: translateZ(0);
                     }
 
                     #searchInput {
