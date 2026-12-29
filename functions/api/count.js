@@ -16,8 +16,9 @@ export async function onRequestGet({ env }) {
     }).formatToParts(now);
     const year = parts.find((part) => part.type === 'year')?.value;
     const month = parts.find((part) => part.type === 'month')?.value;
-    // v2 starts a clean series without deleting any existing KV data.
-    const monthKey = `v2:month:${year}-${month}`;
+    // Keep the original keys so deployments continue the existing counters.
+    const monthKey = `month:${year}-${month}`;
+    const v2MonthKey = `v2:month:${year}-${month}`;
     const day = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Asia/Shanghai',
         year: 'numeric',
@@ -26,18 +27,22 @@ export async function onRequestGet({ env }) {
     }).format(now);
     const dayKey = `v2:day:${day}`;
 
-    const [totalValue, monthValue, dayValue] = await Promise.all([
-        env.COUNTER_KV.get('v2:total'),
+    const [totalValue, monthValue, dayValue, v2TotalValue, v2MonthValue] = await Promise.all([
+        env.COUNTER_KV.get('total'),
         env.COUNTER_KV.get(monthKey),
         env.COUNTER_KV.get(dayKey),
+        env.COUNTER_KV.get('v2:total'),
+        env.COUNTER_KV.get(v2MonthKey),
     ]);
-    const total = Number.parseInt(totalValue || '0', 10) + 1;
-    const monthCount = Number.parseInt(monthValue || '0', 10) + 1;
+    const total = Math.max(Number.parseInt(totalValue || '0', 10), Number.parseInt(v2TotalValue || '0', 10)) + 1;
+    const monthCount = Math.max(Number.parseInt(monthValue || '0', 10), Number.parseInt(v2MonthValue || '0', 10)) + 1;
     const dayCount = Number.parseInt(dayValue || '0', 10) + 1;
 
     await Promise.all([
-        env.COUNTER_KV.put('v2:total', String(total)),
+        env.COUNTER_KV.put('total', String(total)),
         env.COUNTER_KV.put(monthKey, String(monthCount)),
+        env.COUNTER_KV.put('v2:total', String(total)),
+        env.COUNTER_KV.put(v2MonthKey, String(monthCount)),
         env.COUNTER_KV.put(dayKey, String(dayCount)),
     ]);
 
