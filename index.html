@@ -12,7 +12,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
         <meta name="theme-color" content="#07131a">
         <meta name="color-scheme" content="dark">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-title" content="栩赫的储物间">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <link rel="apple-touch-icon" sizes="180x180" href="./static/img/apple-touch-icon.png">
+        <link rel="manifest" href="./manifest.webmanifest">
         <link rel="stylesheet" href="./static/css/style.css?v=20261007-loading-1">
         <link rel="stylesheet" href="./static/css/root.css">
         <link rel="stylesheet" href="./static/css/page.css?v=20261206-mobile-search-fixed-1">
@@ -1697,6 +1701,18 @@
                                     <img data-deferred-src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
                                     VPN-bibigpt-视频总结
                                 </div>
+                                <div class="subTitle link-item" data-added-date="2026-12-29" title="添加时间：2026-12-29" onclick="window.open('https://one.stormzhang.ai/', '_blank')">
+                                    <img src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
+                                    One跨平台AI Agent工作台
+                                </div>
+                                <div class="subTitle link-item" data-added-date="2026-12-29" title="添加时间：2026-12-29" onclick="window.open('https://aiip.si/claude/', '_blank')">
+                                    <img src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
+                                    检测IP纯净度
+                                </div>
+                                <div class="subTitle link-item" data-added-date="2026-12-29" title="添加时间：2026-12-29" onclick="window.open('ip-info.com/web-proxy', '_blank')">
+                                    <img src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
+                                    解决muse地区不支持
+                                </div>                                
                                 <div class="subTitle link-item" data-open-url="https://priceai.cc/">
                                     <img data-deferred-src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
                                     AI购买选取_比价工具
@@ -5247,6 +5263,13 @@
                                     <img data-deferred-src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
                                     飞鸟云
                                 </div>
+<!-- 
+                                
+                                <div class="subTitle link-item" data-added-date="2026-12-29" title="添加时间：2026-12-29" onclick="window.open('https://sakuracat.com/', '_blank')">
+                                    <img src="./static/img/edge.svg" alt="浏览器图标" class="link-icon">
+                                    🚀
+                                </div>
+-->
                                 <div class="subTitle link-item" data-open-url="https://wwbkr.lanzoul.com/iahNQ3jk1oha">
                                     <img data-deferred-src="./static/img/clash.svg" alt="浏览器图标" class="link-icon">
                                     Telegram免付费版 密码：dkch
@@ -5979,6 +6002,15 @@ setTimeout(function () {
         document.body.appendChild(script);
     });
 }, 0);
+
+    // Safari 不依赖 Web App Manifest 的安装能力；Service Worker 为主屏幕版本提供离线资源。
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function (error) {
+                console.error('离线缓存初始化失败:', error);
+            });
+        }, { once: true });
+    }
                     </script>
                 </body>
             </html>

@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "栩赫的储物间",
+  "short_name": "储物间",
+  "description": "把值得收藏的数字资源，整理成一座方便探索的储物间。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07131a",
+  "theme_color": "#07131a",
+  "icons": [
+    {
+      "src": "./static/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
